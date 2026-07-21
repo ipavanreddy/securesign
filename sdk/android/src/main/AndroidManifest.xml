@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Manifest fragment for apps embedding the SetuSign SDK. The library is a
+  view over the token: it requires USB-host, and it registers the bridge
+  Activity so other apps and web views can request signatures.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="in.rtih.setusign">
+
+    <uses-feature android:name="android.hardware.usb.host" android:required="true" />
+
+    <application>
+        <activity
+            android:name=".SigningBridgeActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.Translucent">
+
+            <!-- App-to-app signing intent -->
+            <intent-filter>
+                <action android:name="in.rtih.setusign.SIGN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <!-- Web-view / custom-tab deep link: setusign://sign?doc=...&name=... -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="setusign" android:host="sign" />
+            </intent-filter>
+
+            <!-- Auto-launch when a SetuSign CCID token is attached -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/setusign_usb_filter" />
+        </activity>
+    </application>
+</manifest>

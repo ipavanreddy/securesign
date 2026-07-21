@@ -1,0 +1,12 @@
+# Dependencies & build output
+node_modules/
+dist/
+out/
+
+# Generated demo token (contains a SIMULATOR private key — never commit)
+**/demo-token/
+**/key.pem
+
+# OS / logs
+.DS_Store
+*.log

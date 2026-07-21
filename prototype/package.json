@@ -1,0 +1,23 @@
+{
+  "name": "@setusign/prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SetuSign reference prototype — universal DSC signing core, companion bridge, and web-view demo for the SecureSign Innovation Challenge.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "keygen": "tsx src/cli/keygen.ts",
+    "demo": "tsx src/cli/demo.ts",
+    "bridge": "tsx src/bridge/server.ts",
+    "verify": "openssl smime -verify -binary -inform DER -in out/sample-agreement.pdf.p7s -content examples/sample-agreement.pdf -noverify -out /dev/null 2>&1 || true"
+  },
+  "dependencies": {
+    "node-forge": "^1.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/node-forge": "^1.3.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

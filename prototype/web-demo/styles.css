@@ -1,0 +1,77 @@
+:root {
+  --indigo: #4338ca;
+  --indigo-deep: #1e1b4b;
+  --emerald: #059669;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --bg: #eef1f8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 50% -10%, #e5e9f7, var(--bg));
+  color: var(--ink);
+  min-height: 100vh;
+}
+.wrap { max-width: 560px; margin: 0 auto; padding: 32px 20px 48px; }
+.head { text-align: center; margin-bottom: 22px; }
+.logo { font-size: 30px; font-weight: 800; color: var(--indigo-deep); letter-spacing: -0.5px; }
+.logo span { color: var(--emerald); }
+.sub { color: var(--muted); font-size: 14px; margin-top: 8px; line-height: 1.5; }
+.sub b { color: var(--ink); }
+
+.phone {
+  width: 300px; margin: 0 auto; background: #0b1020; border-radius: 42px;
+  padding: 12px; box-shadow: 0 30px 60px -20px rgba(30,27,75,.5); position: relative;
+}
+.notch { position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 22px; background: #0b1020; border-radius: 0 0 16px 16px; z-index: 2; }
+.screen { background: #fff; border-radius: 32px; overflow: hidden; min-height: 520px; }
+
+.app-bar {
+  background: var(--indigo-deep); color: #c7d2fe; font-size: 12px; font-weight: 600;
+  padding: 26px 16px 12px; display: flex; justify-content: space-between; align-items: center;
+}
+.secure { color: #a7f3d0; font-weight: 500; }
+
+.stage { padding: 20px 18px 26px; }
+.stage.hidden { display: none; }
+
+.doc-card { display: flex; gap: 12px; align-items: center; border: 1px solid var(--line);
+  border-radius: 14px; padding: 14px; background: #f8fafc; }
+.doc-icon { font-size: 30px; }
+.doc-name { font-weight: 700; font-size: 14px; }
+.doc-size { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+.token-row { display: flex; align-items: center; gap: 8px; margin: 18px 2px 4px;
+  font-size: 13px; color: var(--muted); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; }
+.dot.on { background: var(--emerald); box-shadow: 0 0 0 3px rgba(5,150,105,.15); }
+
+.pin-label { display: block; font-size: 12px; color: var(--muted); margin: 16px 2px 6px; font-weight: 600; }
+.pin { width: 100%; font-size: 20px; letter-spacing: 6px; text-align: center; padding: 12px;
+  border: 1.5px solid var(--line); border-radius: 12px; font-family: inherit; }
+.pin:focus { outline: none; border-color: var(--indigo); }
+
+.btn { width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 12px;
+  background: var(--indigo); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+.btn:disabled { background: #c7cbe6; cursor: not-allowed; }
+.btn.ghost { background: #fff; color: var(--indigo); border: 1.5px solid var(--line); margin-top: 20px; }
+.btn.busy { opacity: .8; }
+
+.err { color: #dc2626; font-size: 13px; margin-top: 12px; text-align: center; min-height: 18px; }
+
+.check { width: 76px; height: 76px; margin: 12px auto 8px; border-radius: 50%;
+  background: #ecfdf5; color: var(--emerald); font-size: 42px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  border: 3px solid #a7f3d0; }
+.done-title { text-align: center; font-size: 22px; font-weight: 800; color: var(--indigo-deep); }
+.done-sub { text-align: center; color: var(--emerald); font-size: 13px; margin-top: 4px; font-family: "Snell Roundhand", cursive; }
+.facts { margin: 20px 2px 0; border-top: 1px dashed var(--line); padding-top: 14px; }
+.facts div { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; padding: 5px 0; }
+.facts dt { color: var(--muted); }
+.facts dd { color: var(--ink); font-weight: 600; text-align: right; word-break: break-all; }
+
+.foot { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 22px; }
+.foot code { color: var(--indigo); }

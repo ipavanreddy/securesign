@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SetuSign — Web-view signing demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <div class="logo">Setu<span>Sign</span></div>
+      <p class="sub">A mobile <b>web view</b> signing a document with a DSC — with zero crypto in the page. It just calls the local SetuSign bridge.</p>
+    </header>
+
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="app-bar">Tax Filing Portal <span class="secure">🔒 gov.in</span></div>
+
+        <section id="stage-doc" class="stage">
+          <div class="doc-card">
+            <div class="doc-icon">📄</div>
+            <div class="doc-meta">
+              <div class="doc-name">Form&nbsp;26AS-Declaration.pdf</div>
+              <div class="doc-size" id="docSize">preparing…</div>
+            </div>
+          </div>
+
+          <div class="token-row" id="tokenRow">
+            <span class="dot" id="tokenDot"></span>
+            <span id="tokenLabel">Detecting token…</span>
+          </div>
+
+          <label class="pin-label" for="pin">Token PIN</label>
+          <input id="pin" class="pin" inputmode="numeric" value="123456" autocomplete="off" />
+
+          <button id="signBtn" class="btn" disabled>Apply Digital Signature</button>
+          <p class="err" id="err"></p>
+        </section>
+
+        <section id="stage-done" class="stage hidden">
+          <div class="check">✓</div>
+          <div class="done-title">Document Signed</div>
+          <div class="done-sub" id="doneSub">Digitally signed with your DSC</div>
+          <dl class="facts" id="facts"></dl>
+          <button id="againBtn" class="btn ghost">Sign another</button>
+        </section>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span>SecureSign Innovation Challenge</span>
+      <span>Bridge: <code id="bridge">127.0.0.1</code></span>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
